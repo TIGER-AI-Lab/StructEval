@@ -1,6 +1,6 @@
 # StructEval
 
-StructEval is a framework for evaluating language models on structured outputs, supporting rendering and evaluation of generated code. Our paper was published in [Transactions on Machine Learning Research in January 2026](https://openreview.net/forum?id=buDwV7LUA7).
+StructEval is a framework for evaluating language models on structured outputs, supporting rendering and evaluation of generated code. Our paper was published in [Transactions on Machine Learning Research in January 2026](https://openreview.net/forum?id=buDwV7LUA7) ([arXiv:2505.20139](https://arxiv.org/abs/2505.20139)).
 
 (**Note**: check the [litellm branch](https://github.com/TIGER-AI-Lab/StructEval/tree/litellm) as a more friendly cli to evaluate more latest models.)
 
