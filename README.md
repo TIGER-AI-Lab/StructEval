@@ -4,6 +4,27 @@ StructEval is a framework for evaluating language models on structured outputs, 
 
 (**Note**: check the [litellm branch](https://github.com/TIGER-AI-Lab/StructEval/tree/litellm) as a more friendly cli to evaluate more latest models.)
 
+## Dataset and leaderboard
+
+Use [`dataset/StructEval_dataset.json`](dataset/StructEval_dataset.json) as the full CLI input. It contains 2,035 unique tasks, with 950 text-only examples and 1,085 renderable examples. The [Hugging Face test split](https://huggingface.co/datasets/TIGER-Lab/StructEval/tree/936be10548688c6d417cd435dd906158f19ba14b) contains the same task IDs.
+
+The [public leaderboard](https://tiger-ai-lab.github.io/StructEval/#leaderboard) links downloadable evidence for each row. In the [October 22 snapshot](https://github.com/TIGER-AI-Lab/StructEval/blob/55a3a7bb37af25a184cc843096b0911237cf9681/static/data/leaderboard.json), 23 rows include per-task scores and 10 rows reproduce aggregate scores from the paper. Record the model identifier, judge, aggregation, and dataset hash when comparing scores. See the [snapshot and renderer notes](https://github.com/TIGER-AI-Lab/StructEval/blob/55a3a7bb37af25a184cc843096b0911237cf9681/LEADERBOARD.md).
+
+For a per-task evidence file, the following script prints its example count and the arithmetic mean as a percentage:
+
+```bash
+python - path/to/result.json <<'PYTHON'
+import json
+import sys
+from statistics import fmean
+
+with open(sys.argv[1], encoding="utf-8") as stream:
+    artifact = json.load(stream)
+scores = artifact["task_scores"]
+print(f"{len(scores)} tasks, {100 * fmean(row['score'] for row in scores):.2f}%")
+PYTHON
+```
+
 ## Installation
 
 ### Installation with conda
@@ -219,7 +240,7 @@ The evaluation result contains additional scoring fields:
 - `final_eval_score`: Overall evaluation score between 0 and 1
 
 ## Citation
-The preferred TMLR citation is available in [`CITATION.cff`](CITATION.cff) and on [OpenReview](https://openreview.net/forum?id=buDwV7LUA7). The original 2025 arXiv preprint citation is preserved below:
+The preferred TMLR citation is available in [`CITATION.cff`](CITATION.cff) and in the [journal's BibTeX export](https://jmlr.org/tmlr/papers/bib/buDwV7LUA7.bib). The original 2025 arXiv preprint citation is preserved below:
 ```
 @misc{yang2025structeval,
   title={StructEval: Benchmarking LLMs' Capabilities to Generate Structural Outputs},
